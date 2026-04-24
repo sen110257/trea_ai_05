@@ -1,151 +1,210 @@
 <template>
   <section id="performance" class="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-    <!-- Background Effects -->
-    <div class="absolute inset-0">
-      <div class="absolute inset-0 grid-bg opacity-15"></div>
-      <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[800px] h-[800px] bg-gradient-to-b from-neon-blue/5 to-transparent rounded-full blur-3xl"></div>
-    </div>
+    <div class="absolute inset-0 grid-bg-fine opacity-25"></div>
+    <div class="absolute inset-0 dot-pattern opacity-15"></div>
+    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-[900px] h-[900px] bg-gradient-to-b from-neon-purple/8 via-neon-blue/5 to-transparent rounded-full blur-3xl"></div>
+    
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-purple/30 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-blue/30 to-transparent"></div>
     
     <div class="max-w-7xl mx-auto relative">
-      <!-- Section Header -->
       <div class="text-center mb-16">
-        <div class="inline-block mb-4">
-          <span class="text-neon-purple font-tech text-sm tracking-widest uppercase">POWER PERFORMANCE</span>
-          <div class="h-0.5 bg-gradient-to-r from-neon-purple via-neon-blue to-neon-purple mt-2"></div>
+        <div class="inline-flex items-center space-x-3 mb-6">
+          <div class="w-16 h-px bg-gradient-to-r from-transparent to-neon-purple"></div>
+          <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-strong border border-glass-border">
+            <span class="w-2 h-2 rounded-full bg-neon-purple animate-pulse"></span>
+            <span class="text-neon-purple font-tech text-sm tracking-widest uppercase">POWER PERFORMANCE</span>
+            <span class="w-2 h-2 rounded-full bg-neon-blue animate-pulse" style="animation-delay: 0.5s;"></span>
+          </div>
+          <div class="w-16 h-px bg-gradient-to-l from-transparent to-neon-blue"></div>
         </div>
         <h2 class="text-4xl sm:text-5xl md:text-6xl font-tech font-bold mb-6">
           <span class="text-white">超强</span>
-          <span class="bg-gradient-to-r from-neon-purple to-neon-blue bg-clip-text text-transparent">动力性能</span>
+          <span class="text-gradient-alt">动力性能</span>
         </h2>
-        <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+        <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
           突破传统动力极限，0.9秒百公里加速，1800匹马力，让您感受前所未有的速度与激情。
         </p>
       </div>
       
-      <!-- Main Stats Display -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
         <div 
-          v-for="stat in performanceStats" 
+          v-for="(stat, index) in performanceStats" 
           :key="stat.id"
           class="group relative"
         >
-          <div class="absolute -inset-1 bg-gradient-to-r from-neon-blue to-neon-purple rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"></div>
-          <div class="relative glass rounded-2xl p-8 text-center border border-dark-border group-hover:border-neon-blue/50 transition-all duration-300">
-            <div class="text-5xl sm:text-6xl font-tech font-bold mb-2">
-              <span class="bg-gradient-to-r from-neon-blue to-neon-purple bg-clip-text text-transparent">{{ stat.value }}</span>
-              <span class="text-2xl text-gray-500">{{ stat.unit }}</span>
+          <div class="absolute -inset-1 bg-gradient-to-r from-neon-purple to-neon-blue rounded-3xl opacity-0 group-hover:opacity-50 transition-all duration-500 blur-xl"></div>
+          <div class="relative glass-strong rounded-3xl p-6 sm:p-8 text-center border border-glass-border group-hover:border-neon-purple/40 transition-all duration-500 hover-lift">
+            <div class="tech-corner tech-corner-tl" v-if="index % 2 === 0"></div>
+            <div class="tech-corner tech-corner-br" v-if="index % 2 === 1"></div>
+            
+            <div class="relative">
+              <div class="absolute -inset-4 bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-lg"></div>
+              <div class="relative">
+                <span class="text-4xl sm:text-5xl lg:text-6xl font-tech font-black">
+                  <span class="text-gradient-alt">{{ stat.value }}</span>
+                  <span class="text-xl sm:text-2xl text-steel-gray font-normal">{{ stat.unit }}</span>
+                </span>
+              </div>
             </div>
-            <div class="text-gray-400 text-lg">{{ stat.label }}</div>
-            <div class="mt-4 h-1 bg-dark-border rounded-full overflow-hidden">
+            
+            <div class="text-gray-400 text-base mt-3 font-medium">{{ stat.label }}</div>
+            
+            <div class="mt-4 relative h-1.5 bg-dark-border/50 rounded-full overflow-hidden">
+              <div class="absolute inset-0 bg-dark-layer-2 rounded-full"></div>
               <div 
-                class="h-full bg-gradient-to-r from-neon-blue to-neon-purple rounded-full transition-all duration-1000"
+                class="absolute inset-y-0 left-0 bg-gradient-to-r from-neon-purple via-neon-blue to-neon-cyan rounded-full transition-all duration-1000 progress-bar"
                 :style="{ width: `${stat.percentage}%` }"
+              ></div>
+            </div>
+            
+            <div class="mt-3 flex items-center justify-center space-x-1">
+              <div 
+                v-for="i in 5" 
+                :key="i" 
+                class="w-1.5 h-1.5 rounded-full transition-all duration-300"
+                :class="i <= Math.ceil(stat.percentage / 20) 
+                  ? (index % 2 === 0 ? 'bg-neon-purple' : 'bg-neon-blue') 
+                  : 'bg-dark-layer-2'"
               ></div>
             </div>
           </div>
         </div>
       </div>
       
-      <!-- Performance Detail Section -->
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <!-- Left: Detailed Specs -->
-        <div class="space-y-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-start">
+        <div class="space-y-6">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="w-1 h-8 bg-gradient-to-b from-neon-blue to-neon-purple rounded-full"></div>
+            <div>
+              <h4 class="font-tech text-xl font-bold text-white">核心动力系统</h4>
+              <p class="text-gray-500 text-sm">突破极限的技术突破</p>
+            </div>
+          </div>
+          
           <div 
             v-for="(spec, index) in performanceDetails" 
             :key="spec.id"
-            class="glass rounded-xl p-6 border border-dark-border hover:border-neon-purple/50 transition-all duration-300"
+            class="group relative"
           >
-            <div class="flex items-center justify-between mb-4">
-              <div class="flex items-center space-x-3">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-neon-purple/20 to-neon-blue/20 flex items-center justify-center">
-                  <span class="text-2xl">{{ spec.icon }}</span>
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-neon-blue/20 to-neon-purple/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-all duration-500 blur-lg"></div>
+            <div class="relative glass-strong rounded-3xl p-6 border border-glass-border group-hover:border-neon-blue/30 transition-all duration-500">
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center space-x-4">
+                  <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-br from-neon-purple/30 to-neon-blue/30 rounded-2xl animate-pulse opacity-50"></div>
+                    <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-purple/15 to-neon-blue/15 flex items-center justify-center border border-neon-purple/20">
+                      <span class="text-2xl">{{ spec.icon }}</span>
+                    </div>
+                  </div>
+                  <div>
+                    <h5 class="font-bold text-white text-lg">{{ spec.title }}</h5>
+                    <p class="text-gray-500 text-sm">{{ spec.subtitle }}</p>
+                  </div>
                 </div>
-                <div>
-                  <h4 class="text-lg font-bold text-white">{{ spec.title }}</h4>
-                  <p class="text-gray-500 text-sm">{{ spec.subtitle }}</p>
+                <div class="text-right">
+                  <div class="font-tech text-2xl sm:text-3xl font-bold text-gradient-alt">{{ spec.value }}</div>
+                  <div class="text-gray-500 text-xs">{{ spec.unit }}</div>
                 </div>
               </div>
-              <div class="text-right">
-                <div class="text-2xl font-tech font-bold text-neon-purple">{{ spec.value }}</div>
-                <div class="text-gray-500 text-xs">{{ spec.unit }}</div>
+              
+              <div class="relative h-2.5 bg-dark-border/50 rounded-full overflow-hidden">
+                <div class="absolute inset-0 bg-dark-layer-2 rounded-full"></div>
+                <div 
+                  class="absolute inset-y-0 left-0 bg-gradient-to-r from-neon-purple via-neon-blue to-neon-cyan rounded-full transition-all duration-1000 progress-bar"
+                  :style="{ width: `${spec.percentage}%` }"
+                ></div>
+                
+                <div 
+                  class="absolute top-1/2 -translate-y-1/2 w-5 h-5 bg-white rounded-full shadow-lg cursor-pointer group-hover:scale-110 transition-transform"
+                  :style="{ left: `calc(${spec.percentage}% - 10px)` }"
+                >
+                  <div class="absolute inset-0 bg-neon-blue rounded-full animate-ping opacity-50"></div>
+                </div>
               </div>
-            </div>
-            
-            <!-- Progress Bar -->
-            <div class="relative h-2 bg-dark-border rounded-full overflow-hidden">
-              <div 
-                class="absolute inset-y-0 left-0 bg-gradient-to-r from-neon-purple to-neon-blue rounded-full transition-all duration-1000"
-                :style="{ width: `${spec.percentage}%` }"
-              ></div>
-              <!-- Animated Glow Effect -->
-              <div 
-                class="absolute top-1/2 -translate-y-1/2 w-4 h-4 bg-white rounded-full shadow-lg"
-                :style="{ left: `calc(${spec.percentage}% - 8px)` }"
-              >
-                <div class="absolute inset-0 bg-neon-blue rounded-full animate-ping opacity-75"></div>
+              
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span 
+                  v-for="feature in spec.features" 
+                  :key="feature"
+                  class="inline-flex items-center px-3 py-1.5 rounded-xl glass-light text-gray-400 text-xs border border-glass-border hover:border-neon-purple/30 transition-all duration-300"
+                >
+                  <span class="w-1 h-1 rounded-full bg-neon-purple mr-2"></span>
+                  {{ feature }}
+                </span>
               </div>
-            </div>
-            
-            <!-- Features -->
-            <div class="mt-4 flex flex-wrap gap-2">
-              <span 
-                v-for="feature in spec.features" 
-                :key="feature"
-                class="px-3 py-1 rounded-full text-xs bg-dark-card text-gray-400 border border-dark-border"
-              >
-                {{ feature }}
-              </span>
             </div>
           </div>
         </div>
         
-        <!-- Right: Visual Display -->
         <div class="relative">
-          <div class="absolute -inset-4 bg-gradient-to-r from-neon-purple/10 to-neon-blue/10 rounded-2xl blur-xl"></div>
-          <div class="relative glass rounded-2xl overflow-hidden neon-border">
-            <!-- Main Image -->
-            <div class="aspect-square relative">
+          <div class="absolute -inset-4 bg-gradient-to-r from-neon-purple/10 to-neon-blue/10 rounded-3xl blur-2xl opacity-50"></div>
+          <div class="relative glass-strong rounded-3xl overflow-hidden border border-glass-border shadow-card-float">
+            <div class="tech-corner tech-corner-tl"></div>
+            <div class="tech-corner tech-corner-tr"></div>
+            <div class="tech-corner tech-corner-bl"></div>
+            <div class="tech-corner tech-corner-br"></div>
+            
+            <div class="relative aspect-square">
               <img 
                 src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=electric%20car%20motor%20engine%20cutaway%20view%20futuristic%20design%20neon%20blue%20and%20purple%20lighting%20high%20tech%20mechanical%20parts%203d%20render&image_size=square_hd"
                 alt="动力系统"
                 class="w-full h-full object-cover"
               />
               
-              <!-- Overlay Info Cards -->
-              <div class="absolute top-4 left-4 glass rounded-lg p-3 border border-neon-blue/30">
-                <div class="text-xs text-gray-400">峰值扭矩</div>
-                <div class="text-xl font-tech font-bold text-neon-blue">3,500 Nm</div>
+              <div class="absolute inset-0 bg-gradient-to-t from-dark-bg via-dark-bg/40 to-transparent"></div>
+              
+              <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                <div class="glass-strong rounded-xl px-4 py-2 border border-neon-blue/30">
+                  <div class="text-xs text-gray-400">峰值扭矩</div>
+                  <div class="font-tech text-xl font-bold text-gradient">3,500 Nm</div>
+                </div>
+                <div class="glass-strong rounded-xl px-4 py-2 border border-neon-purple/30">
+                  <div class="text-xs text-gray-400">电机效率</div>
+                  <div class="font-tech text-xl font-bold text-gradient-alt">98%</div>
+                </div>
               </div>
               
-              <div class="absolute top-4 right-4 glass rounded-lg p-3 border border-neon-purple/30">
-                <div class="text-xs text-gray-400">电机效率</div>
-                <div class="text-xl font-tech font-bold text-neon-purple">98%</div>
-              </div>
-              
-              <div class="absolute bottom-4 left-4 right-4 glass rounded-lg p-4 border border-dark-border">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center space-x-2">
-                    <div class="w-3 h-3 rounded-full bg-neon-blue animate-pulse"></div>
-                    <span class="text-sm text-gray-300">双电机四驱系统</span>
+              <div class="absolute bottom-4 left-4 right-4">
+                <div class="glass-strong rounded-2xl p-4 border border-glass-border">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                      <div class="relative">
+                        <div class="w-4 h-4 rounded-full bg-neon-blue"></div>
+                        <div class="absolute inset-0 w-4 h-4 rounded-full bg-neon-blue animate-ping opacity-50"></div>
+                      </div>
+                      <span class="text-gray-300 font-medium">双电机四驱系统</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+                      <span class="font-tech font-bold text-neon-blue">ACTIVE</span>
+                    </div>
                   </div>
-                  <span class="text-neon-blue font-tech font-bold">ACTIVE</span>
                 </div>
               </div>
             </div>
             
-            <!-- Bottom Stats -->
-            <div class="p-6 border-t border-dark-border">
+            <div class="p-6 sm:p-8 border-t border-glass-border">
               <div class="grid grid-cols-3 gap-4 text-center">
-                <div>
-                  <div class="text-3xl font-tech font-bold text-white">4</div>
+                <div class="glass-light rounded-2xl p-4 border border-glass-border group hover:border-neon-blue/30 transition-all duration-300">
+                  <div class="relative">
+                    <span class="text-3xl sm:text-4xl font-tech font-black text-white">4</span>
+                    <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-neon-blue"></div>
+                  </div>
                   <div class="text-gray-500 text-sm mt-1">独立电机</div>
                 </div>
-                <div>
-                  <div class="text-3xl font-tech font-bold text-white">3</div>
+                <div class="glass-light rounded-2xl p-4 border border-glass-border group hover:border-neon-purple/30 transition-all duration-300">
+                  <div class="relative">
+                    <span class="text-3xl sm:text-4xl font-tech font-black text-white">3</span>
+                    <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-neon-purple"></div>
+                  </div>
                   <div class="text-gray-500 text-sm mt-1">驱动模式</div>
                 </div>
-                <div>
-                  <div class="text-3xl font-tech font-bold text-white">∞</div>
+                <div class="glass-light rounded-2xl p-4 border border-glass-border group hover:border-neon-cyan/30 transition-all duration-300">
+                  <div class="relative">
+                    <span class="text-3xl sm:text-4xl font-tech font-black text-white">∞</span>
+                    <div class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-neon-cyan"></div>
+                  </div>
                   <div class="text-gray-500 text-sm mt-1">扭矩分配</div>
                 </div>
               </div>
@@ -154,18 +213,45 @@
         </div>
       </div>
       
-      <!-- Driving Modes -->
-      <div class="mt-16">
-        <h3 class="text-2xl font-tech font-bold text-white text-center mb-8">驾驶模式</h3>
+      <div class="mt-20">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center space-x-3 mb-4">
+            <div class="w-8 h-px bg-gradient-to-r from-transparent to-neon-blue"></div>
+            <h3 class="text-2xl font-tech font-bold text-white">驾驶模式</h3>
+            <div class="w-8 h-px bg-gradient-to-l from-transparent to-neon-purple"></div>
+          </div>
+          <p class="text-gray-500">选择最适合您驾驶风格的模式</p>
+        </div>
+        
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div 
-            v-for="mode in drivingModes" 
+            v-for="(mode, index) in drivingModes" 
             :key="mode.id"
-            class="glass rounded-xl p-6 text-center border border-dark-border hover:border-neon-blue/50 transition-all duration-300 cursor-pointer group"
+            class="group relative cursor-pointer"
           >
-            <div class="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">{{ mode.icon }}</div>
-            <h4 class="text-lg font-bold text-white mb-2">{{ mode.name }}</h4>
-            <p class="text-gray-500 text-sm">{{ mode.description }}</p>
+            <div class="absolute -inset-0.5 bg-gradient-to-br from-neon-blue to-neon-purple rounded-3xl opacity-0 group-hover:opacity-50 transition-all duration-500 blur-xl"></div>
+            <div class="relative glass-strong rounded-3xl p-6 sm:p-8 text-center border border-glass-border group-hover:border-neon-blue/40 transition-all duration-500 hover-lift overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-neon-blue/5 to-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              
+              <div class="relative">
+                <div class="text-5xl sm:text-6xl mb-4 group-hover:scale-110 group-hover:-translate-y-1 transition-all duration-300">
+                  {{ mode.icon }}
+                </div>
+                <h4 class="font-bold text-white text-lg mb-2 group-hover:text-gradient transition-all duration-300">{{ mode.name }}</h4>
+                <p class="text-gray-500 text-sm leading-relaxed">{{ mode.description }}</p>
+                
+                <div class="mt-4 flex items-center justify-center space-x-1">
+                  <div 
+                    v-for="i in 5" 
+                    :key="i" 
+                    class="w-1.5 h-4 rounded-full transition-all duration-300"
+                    :class="i <= mode.level 
+                      ? (index % 2 === 0 ? 'bg-gradient-to-t from-neon-blue to-neon-cyan' : 'bg-gradient-to-t from-neon-purple to-neon-blue')
+                      : 'bg-dark-layer-2'"
+                  ></div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -215,10 +301,10 @@ const performanceDetails = [
 ]
 
 const drivingModes = [
-  { id: 1, icon: '🏁', name: '赛道模式', description: '极致性能释放' },
-  { id: 2, icon: '🚀', name: '狂暴模式', description: '0.9秒加速体验' },
-  { id: 3, icon: '🌿', name: '经济模式', description: '最大化续航里程' },
-  { id: 4, icon: '🛋️', name: '舒适模式', description: '丝滑平顺体验' },
+  { id: 1, icon: '🏁', name: '赛道模式', description: '极致性能释放', level: 5 },
+  { id: 2, icon: '🚀', name: '狂暴模式', description: '0.9秒加速体验', level: 5 },
+  { id: 3, icon: '🌿', name: '经济模式', description: '最大化续航里程', level: 3 },
+  { id: 4, icon: '🛋️', name: '舒适模式', description: '丝滑平顺体验', level: 2 },
 ]
 </script>
 
