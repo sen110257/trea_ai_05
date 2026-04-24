@@ -8,8 +8,8 @@
       :class="isScrolled ? 'scale-[0.99]' : ''"
     >
       <div 
-        class="relative glass-strong rounded-2xl border border-glass-border shadow-outer-glow transition-all duration-500 overflow-hidden"
-        :class="isScrolled ? 'backdrop-blur-3xl bg-dark-layer-1/90' : ''"
+        class="relative rounded-2xl border shadow-outer-glow transition-all duration-500 overflow-hidden"
+        :class="navbarWrapperClass"
       >
         <div class="tech-corner tech-corner-tl"></div>
         <div class="tech-corner tech-corner-tr"></div>
@@ -18,29 +18,34 @@
         
         <div class="absolute inset-0 bg-gradient-to-r from-neon-blue/5 via-transparent to-neon-purple/5 pointer-events-none"></div>
         
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-blue/30 to-transparent opacity-50"></div>
+        
         <div class="relative flex items-center justify-between h-16 sm:h-18 lg:h-20 px-6">
           <div class="flex-shrink-0">
             <a href="#hero" class="flex items-center space-x-3 group">
               <div class="relative">
                 <div class="absolute inset-0 bg-neon-blue/30 rounded-xl blur-md animate-pulse"></div>
-                <div class="relative w-11 h-11 rounded-xl bg-gradient-to-br from-dark-layer-2 to-dark-card border border-neon-blue/30 flex items-center justify-center group-hover:border-neon-blue/60 transition-all duration-300 shadow-neon-blue-sm">
+                <div class="relative w-11 h-11 rounded-xl border flex items-center justify-center group-hover:border-neon-blue/60 transition-all duration-300 shadow-neon-blue-sm"
+                     :class="logoBgClass">
                   <span class="text-2xl font-tech font-bold text-gradient">F</span>
                 </div>
               </div>
               <div class="hidden sm:block">
-                <span class="font-tech font-bold text-xl sm:text-2xl text-white tracking-wider group-hover:text-gradient transition-all duration-300">FUTURE</span>
+                <span class="font-tech font-bold text-xl sm:text-2xl tracking-wider group-hover:text-gradient transition-all duration-300"
+                      :class="logoTextClass">FUTURE</span>
                 <div class="h-0.5 bg-gradient-to-r from-neon-blue to-neon-purple w-0 group-hover:w-full transition-all duration-500"></div>
               </div>
             </a>
           </div>
           
-          <div class="hidden lg:block flex-1 max-w-2xl mx-8">
+          <div class="hidden lg:block flex-1 max-w-3xl mx-8">
             <div class="flex items-center justify-center space-x-1">
               <a 
                 v-for="item in navItems" 
                 :key="item.id"
                 :href="item.href"
-                class="relative px-4 py-2 text-sm font-medium text-gray-400 hover:text-white transition-all duration-300 group"
+                class="relative px-4 py-2 text-sm font-medium transition-all duration-300 group"
+                :class="navItemClass"
               >
                 <span class="relative z-10">{{ item.name }}</span>
                 <span class="absolute inset-0 bg-gradient-to-r from-neon-blue/10 to-neon-purple/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
@@ -49,14 +54,18 @@
             </div>
           </div>
           
-          <div class="hidden md:flex items-center space-x-4">
+          <div class="hidden md:flex items-center space-x-3">
+            <ThemeToggle />
+            
             <a 
               href="tel:400-888-FUTURE"
-              class="hidden lg:flex items-center space-x-2 text-sm text-gray-400 hover:text-neon-blue transition-colors duration-300 group"
+              class="hidden lg:flex items-center space-x-2 text-sm transition-colors duration-300 group"
+              :class="phoneClass"
             >
               <span class="text-lg group-hover:scale-110 transition-transform">📞</span>
               <span class="font-medium">400-888-FUTURE</span>
             </a>
+            
             <a 
               href="#test-drive"
               class="relative neon-button px-6 py-2.5 rounded-xl font-semibold text-deep-space overflow-hidden group"
@@ -70,11 +79,15 @@
             </a>
           </div>
           
-          <div class="lg:hidden">
+          <div class="lg:hidden flex items-center space-x-2">
+            <ThemeToggle />
             <button 
               @click="toggleMobileMenu"
-              class="relative w-11 h-11 rounded-xl bg-dark-layer-2 border border-dark-border flex items-center justify-center text-gray-400 hover:text-neon-blue hover:border-neon-blue/50 transition-all duration-300"
-              :class="isMobileMenuOpen && 'border-neon-blue/50 text-neon-blue'"
+              class="relative w-11 h-11 rounded-xl border flex items-center justify-center transition-all duration-300"
+              :class="[
+                isMobileMenuOpen && 'border-neon-blue/50 text-neon-blue',
+                mobileMenuButtonClass
+              ]"
             >
               <div class="relative w-5 h-5">
                 <span 
@@ -101,14 +114,16 @@
         v-if="isMobileMenuOpen"
         class="lg:hidden mt-3 mx-4"
       >
-        <div class="glass-strong rounded-2xl border border-glass-border shadow-outer-glow overflow-hidden">
+        <div class="glass-strong rounded-2xl border border-glass-border shadow-outer-glow overflow-hidden"
+             :class="mobileMenuWrapperClass">
           <div class="p-4 space-y-2">
             <a 
               v-for="item in navItems" 
               :key="item.id"
               :href="item.href"
               @click="isMobileMenuOpen = false"
-              class="flex items-center justify-between px-4 py-3 rounded-xl text-gray-300 hover:text-neon-blue hover:bg-neon-blue/5 border border-transparent hover:border-neon-blue/20 transition-all duration-300 group"
+              class="flex items-center justify-between px-4 py-3 rounded-xl border border-transparent hover:border-neon-blue/20 transition-all duration-300 group"
+              :class="mobileNavItemClass"
             >
               <span class="font-medium">{{ item.name }}</span>
               <svg class="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -117,7 +132,8 @@
             </a>
           </div>
           
-          <div class="p-4 border-t border-dark-border">
+          <div class="p-4 border-t"
+               :class="mobileDividerClass">
             <a 
               href="#test-drive"
               @click="isMobileMenuOpen = false"
@@ -130,7 +146,8 @@
             </a>
             <a 
               href="tel:400-888-FUTURE"
-              class="mt-3 w-full py-3 rounded-xl border border-neon-blue/30 text-neon-blue font-medium flex items-center justify-center space-x-2 hover:bg-neon-blue/5 transition-colors"
+              class="mt-3 w-full py-3 rounded-xl border text-neon-blue font-medium flex items-center justify-center space-x-2 hover:bg-neon-blue/5 transition-colors"
+              :class="mobilePhoneClass"
             >
               <span>📞</span>
               <span>400-888-FUTURE</span>
@@ -143,7 +160,11 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { useTheme } from '../composables/useTheme'
+import ThemeToggle from './ThemeToggle.vue'
+
+const { isDark } = useTheme()
 
 const isScrolled = ref(false)
 const isMobileMenuOpen = ref(false)
@@ -155,7 +176,81 @@ const navItems = [
   { id: 4, name: '动力性能', href: '#performance' },
   { id: 5, name: '外观内饰', href: '#design' },
   { id: 6, name: '品牌故事', href: '#story' },
+  { id: 7, name: '金融方案', href: '#finance' },
+  { id: 8, name: '门店网络', href: '#stores' },
 ]
+
+const navbarWrapperClass = computed(() => ({
+  'glass-strong': true,
+  'border-glass-border': isDark.value,
+  'border-light-border': !isDark.value,
+  'backdrop-blur-3xl': isScrolled.value,
+  'bg-dark-layer-1/90': isDark.value && isScrolled.value,
+  'bg-white/90': !isDark.value && isScrolled.value,
+}))
+
+const logoBgClass = computed(() => ({
+  'bg-gradient-to-br': true,
+  'from-dark-layer-2': isDark.value,
+  'to-dark-card': isDark.value,
+  'from-light-layer-1': !isDark.value,
+  'to-light-layer-2': !isDark.value,
+  'border-neon-blue/30': true,
+}))
+
+const logoTextClass = computed(() => ({
+  'text-white': isDark.value,
+  'text-light-text': !isDark.value,
+}))
+
+const navItemClass = computed(() => ({
+  'text-gray-400': isDark.value,
+  'hover:text-white': isDark.value,
+  'text-light-text-secondary': !isDark.value,
+  'hover:text-light-text': !isDark.value,
+}))
+
+const phoneClass = computed(() => ({
+  'text-gray-400': isDark.value,
+  'hover:text-neon-blue': true,
+  'text-light-text-secondary': !isDark.value,
+}))
+
+const mobileMenuButtonClass = computed(() => ({
+  'bg-dark-layer-2': isDark.value,
+  'border-dark-border': isDark.value,
+  'text-gray-400': isDark.value,
+  'hover:text-neon-blue': isDark.value,
+  'hover:border-neon-blue/50': isDark.value,
+  'bg-light-layer-1': !isDark.value,
+  'border-light-border': !isDark.value,
+  'text-light-text-secondary': !isDark.value,
+}))
+
+const mobileMenuWrapperClass = computed(() => ({
+  'glass-strong': true,
+  'border-glass-border': isDark.value,
+  'border-light-border': !isDark.value,
+}))
+
+const mobileNavItemClass = computed(() => ({
+  'text-gray-300': isDark.value,
+  'hover:text-neon-blue': isDark.value,
+  'hover:bg-neon-blue/5': isDark.value,
+  'text-light-text': !isDark.value,
+  'hover:text-neon-blue': !isDark.value,
+  'hover:bg-neon-blue/5': !isDark.value,
+}))
+
+const mobileDividerClass = computed(() => ({
+  'border-dark-border': isDark.value,
+  'border-light-border': !isDark.value,
+}))
+
+const mobilePhoneClass = computed(() => ({
+  'border-neon-blue/30': isDark.value,
+  'border-neon-blue/40': !isDark.value,
+}))
 
 const toggleMobileMenu = () => {
   isMobileMenuOpen.value = !isMobileMenuOpen.value
